@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pactum — Keep Every Customer Promise</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="auth-shell">
+    <div class="auth-hero">
+      <div class="hero-planet-arc"></div>
+      <div class="hero-content">
+        <div class="brand-logo-lg">
+          <div class="pactum-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 4.5C5 3.67 5.67 3 6.5 3H14.5C17.54 3 20 5.46 20 8.5C20 11.54 17.54 14 14.5 14H10V20.5C10 21.05 9.55 21.5 9 21.5H6.5C5.67 21.5 5 20.83 5 20V4.5Z" fill="url(#pactumGradAuth)"/>
+              <defs>
+                <linearGradient id="pactumGradAuth" x1="5" y1="3" x2="20" y2="21.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#60A5FA"/><stop offset="1" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span>Pactum</span>
+        </div>
+
+        <h1>Never miss a customer<br /><span class="gradient-text">promise again.</span></h1>
+        <p class="hero-sub">
+          Keep track of every promise your team makes in emails and meetings, spot overdue tasks early,
+          and get a heads-up before committing to unrealistic deadlines.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8l9 6 9-6"/></svg>
+            </div>
+            <div class="feature-title">Find Promises Automatically</div>
+            <p>Pulls out what was promised, who owns it, and when it is due from emails and meeting notes.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon violet">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="feature-title">Realistic Deadline Warnings</div>
+            <p>Checks your team's past track record and warns you before making a risky promise.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="feature-title">Ask Plain Questions</div>
+            <p>Ask what is overdue, what is due this week, or what you promised a specific customer.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div class="feature-title">Approve Every Follow-up</div>
+            <p>Writes polite customer updates for you—nothing is ever sent without your approval.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-auth-tab="login">Sign In</button>
+          <button class="tab-btn" data-auth-tab="register">Create Company Account</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div class="auth-heading">
+            <h2>Sign in to Pactum</h2>
+            <p class="muted">Enter your work email and password to open your team's workspace.</p>
+          </div>
+          <label>Work Email
+            <input type="email" name="email" placeholder="alex@acmecorp.com" autocomplete="email" required />
+          </label>
+          <label>Password
+            <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+          </label>
+          <div id="login-error" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In</button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <div class="auth-heading">
+            <h2>Set up your company workspace</h2>
+            <p class="muted">Your company's promises and history stay private to your team.</p>
+          </div>
+          <div class="row-2">
+            <label>Company Name
+              <input type="text" name="company_name" placeholder="Acme Corp" required />
+            </label>
+            <label>Industry
+              <input type="text" name="industry" placeholder="Software / Services" value="B2B SaaS" />
+            </label>
+          </div>
+          <label>Your Full Name
+            <input type="text" name="admin_name" placeholder="Alex Rivera" required />
+          </label>
+          <label>Work Email
+            <input type="email" name="email" placeholder="alex@acmecorp.com" required />
+          </label>
+          <label>Password (at least 8 characters)
+            <input type="password" name="password" minlength="8" placeholder="Create a password" required />
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="seed_demo" checked />
+            <span>Include sample promises and emails so I can explore right away</span>
+          </label>
+          <div id="register-error" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Create Workspace</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-nebula"></div>
+      <div class="sidebar-top">
+        <div class="logo-row">
+          <div class="pactum-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M5 4.5C5 3.67 5.67 3 6.5 3H14.5C17.54 3 20 5.46 20 8.5C20 11.54 17.54 14 14.5 14H10V20.5C10 21.05 9.55 21.5 9 21.5H6.5C5.67 21.5 5 20.83 5 20V4.5Z" fill="url(#pactumGradNav)"/>
+              <defs>
+                <linearGradient id="pactumGradNav" x1="5" y1="3" x2="20" y2="21.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#60A5FA"/><stop offset="1" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-text">Pactum</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3l9-8z"/></svg>
+              Overview
+            </span>
+          </button>
+
+          <button class="nav-item" data-view="commitments">
+            <span class="nav-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              Promises
+            </span>
+            <span id="nav-overdue-pill" class="pill pill-danger hidden" title="Overdue promises">0</span>
+          </button>
+
+          <button class="nav-item" data-view="ai">
+            <span class="nav-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 16l.8 1.9L21.7 18.7l-1.9.8L19 21.4l-.8-1.9-1.9-.8 1.9-.8L19 16z"/></svg>
+              Ask Questions
+            </span>
+          </button>
+
+          <button class="nav-item" data-view="integrations">
+            <span class="nav-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8l9 6 9-6"/></svg>
+              Emails &amp; Meetings
+            </span>
+            <span id="nav-drafts-pill" class="pill pill-warn hidden" title="Email drafts waiting for approval">0</span>
+          </button>
+
+          <button class="nav-item" data-view="analytics">
+            <span class="nav-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Track Record
+            </span>
+          </button>
+
+          <button class="nav-item" data-view="settings">
+            <span class="nav-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Settings
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="workspace-footer-card">
+          <div class="ws-avatar-circle" id="ws-avatar">AC</div>
+          <div class="ws-info">
+            <div id="ws-company-name" class="ws-name">Workspace</div>
+            <div id="ws-user-meta" class="ws-user-sub">Member</div>
+          </div>
+          <button id="logout-btn" class="icon-logout" title="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <div class="planet-arc-bg"></div>
+
+      <!-- Top Global Bar -->
+      <header class="global-topbar">
+        <div class="global-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="global-search-input" type="text" placeholder="Search promises or customers (end with ? to ask AI)..." />
+          <kbd class="kbd-hint">&#8984; K</kbd>
+        </div>
+
+        <div class="topbar-right-controls">
+          <div class="notif-wrap">
+            <button id="notif-bell-btn" class="bell-btn" title="View alerts">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notif-count-badge" class="notif-badge hidden">0</span>
+            </button>
+            <div id="notif-popover" class="notif-popover hidden"></div>
+          </div>
+
+          <button id="topbar-profile-btn" class="profile-chip" title="Open Settings">
+            <span class="profile-avatar" id="topbar-avatar">AC</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- VIEW 1: OVERVIEW (DASHBOARD) -->
+      <main id="view-dashboard" class="view-section">
+        <div class="welcome-row">
+          <div>
+            <h1 class="welcome-title">Welcome back, <span id="welcome-company-name" class="welcome-accent">Workspace</span></h1>
+            <p class="welcome-sub">Here is where your customer promises stand today.</p>
+          </div>
+
+          <div class="welcome-actions">
+            <button type="button" id="dash-risk-check-btn" class="btn-glass-pill">Check a Deadline</button>
+            <button type="button" id="dash-new-commitment-btn" class="btn btn-primary">+ Add a Promise</button>
+          </div>
+        </div>
+
+        <!-- Helpful first-time onboarding strip when workspace is empty -->
+        <div id="getting-started-card" class="glass-card onboarding-card hidden">
+          <div class="card-top-bar">
+            <h2>Quick Start Guide</h2>
+            <button type="button" id="onboarding-seed-btn" class="btn-glass-pill">Add Sample Data</button>
+          </div>
+          <p class="muted" style="margin:0 0 12px;">Your workspace is empty. Choose how you'd like to begin:</p>
+          <div class="onboarding-steps">
+            <button type="button" class="step-card" onclick="document.getElementById('dash-new-commitment-btn').click()">
+              <strong>1. Add a promise</strong>
+              <span>Record what you promised, who owns it, and when it is due.</span>
+            </button>
+            <button type="button" class="step-card" onclick="switchView('integrations')">
+              <strong>2. Import an email or meeting</strong>
+              <span>Paste an email or upload meeting notes to find promises automatically.</span>
+            </button>
+            <button type="button" class="step-card" onclick="switchView('ai')">
+              <strong>3. Ask a question</strong>
+              <span>Ask about upcoming deadlines, overdue work, or customer history.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-row-4" id="kpi-row-4"></div>
+
+        <div class="dash-mid-grid">
+          <div class="glass-card chart-card">
+            <div class="card-top-bar">
+              <div class="card-title-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <h2>Promises Over Time</h2>
+              </div>
+              <div class="range-pills" id="chart-range-pills">
+                <button type="button" class="range-pill active" data-range="1M">1M</button>
+                <button type="button" class="range-pill" data-range="3M">3M</button>
+                <button type="button" class="range-pill" data-range="6M">6M</button>
+                <button type="button" class="range-pill" data-range="1Y">1Y</button>
+              </div>
+            </div>
+
+            <div class="chart-legend">
+              <span><i class="dot-c blue"></i>Total</span>
+              <span><i class="dot-c teal"></i>On Track</span>
+              <span><i class="dot-c amber"></i>May Slip</span>
+              <span><i class="dot-c violet"></i>Overdue</span>
+            </div>
+
+            <div id="commitment-overview-chart" class="overview-chart-box"></div>
+          </div>
+
+          <div class="glass-card insights-card" id="dash-right-feature-card"></div>
+        </div>
+
+        <div class="dash-bottom-grid">
+          <div class="glass-card recent-card">
+            <div class="card-top-bar">
+              <div class="card-title-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <h2>Recent Promises</h2>
+              </div>
+              <button type="button" id="dash-view-all-btn" class="link-btn">See All Promises &rarr;</button>
+            </div>
+            <div class="table-wrap">
+              <table class="pactum-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>What Was Promised</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-commitments-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card ask-widget-card">
+            <div class="card-top-bar">
+              <div class="card-title-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
+                <h2>Ask Pactum</h2>
+              </div>
+              <span class="mini-status-badge">Ready</span>
+            </div>
+
+            <div id="dash-ai-messages" class="dash-ai-messages"></div>
+
+            <div class="dash-ai-chips">
+              <button type="button" class="mini-chip" data-dash-ai="Summarize my commitments">Give me a summary</button>
+              <button type="button" class="mini-chip" data-dash-ai="What commitments are overdue or at risk?">What is overdue?</button>
+              <button type="button" class="mini-chip" data-dash-ai="What promises does our company struggle to fulfil?">Where do we slip?</button>
+            </div>
+
+            <form id="dash-ai-form" class="dash-ai-input-bar">
+              <input id="dash-ai-input" type="text" placeholder="Ask a question about your promises..." required />
+              <button type="submit" class="send-square-btn" title="Send question">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 2: PROMISES (COMMITMENTS & DEADLINE CHECKER) -->
+      <main id="view-commitments" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>All Promises</h1>
+            <p class="welcome-sub">View every customer promise, who is responsible, when it is due, and update its status.</p>
+          </div>
+          <div class="page-head-actions">
+            <button id="open-risk-drawer-btn" class="btn-glass-pill">Check Before You Promise</button>
+            <button id="open-new-commitment-btn" class="btn btn-primary">+ Add a Promise</button>
+          </div>
+        </div>
+
+        <div id="risk-guardrail-panel" class="glass-card hidden" style="margin-bottom:18px;">
+          <div class="card-top-bar">
+            <div class="card-title-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+              <h2>Check Before You Promise</h2>
+            </div>
+            <button type="button" id="close-risk-panel-btn" class="icon-btn" title="Close">&times;</button>
+          </div>
+          <p class="muted" style="margin:0 0 14px;">Describe what you plan to promise a customer. Pactum checks your team's past delivery history and warns you if that timeline is likely to slip.</p>
+          <div class="two-col">
+            <form id="risk-check-form" class="stack-form">
+              <div class="prompt-chips">
+                <button type="button" class="mini-chip" id="fill-risky-sample">Try a Tight Integration Deadline</button>
+                <button type="button" class="mini-chip" id="fill-safe-sample">Try an Onboarding Workshop</button>
+              </div>
+              <label>What do you plan to promise?
+                <textarea name="promise" id="rc-promise" rows="3" placeholder="Example: We will build a custom NetSuite connection for Acme Corp within 2 days." required></textarea>
+              </label>
+              <div class="row-2">
+                <label>Customer (optional) <input type="text" name="customer" id="rc-customer" placeholder="e.g., Acme Corp" /></label>
+                <label>Team Owner (optional) <input type="text" name="owner" id="rc-owner" placeholder="e.g., Priya Nair" /></label>
+              </div>
+              <div class="row-2">
+                <label>Target Date (optional) <input type="date" name="deadline" id="rc-deadline" /></label>
+                <label>Type of Work
+                  <select name="category" id="rc-category">
+                    <option value="">Detect automatically</option>
+                    <option value="custom_integration">Custom Integration</option>
+                    <option value="security_audit">Security Review</option>
+                    <option value="bugfix">Bug Fix</option>
+                    <option value="feature">New Feature</option>
+                    <option value="pricing_discount">Pricing / Discount</option>
+                    <option value="sla_response">Support / Response Time</option>
+                    <option value="onboarding">Onboarding / Training</option>
+                    <option value="report">Report / Export</option>
+                    <option value="contract">Contract / Legal</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">Check if This Deadline Is Realistic</button>
+            </form>
+            <div id="risk-result-body" class="empty-state">Fill out your planned promise on the left to see a risk score and past examples.</div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-top-bar">
+            <span class="muted" id="ledger-count-label">Loading promises...</span>
+            <div class="filters-row">
+              <input id="filter-search" type="search" placeholder="Filter by promise, customer, or owner..." />
+              <select id="filter-status" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="overdue">Overdue Only</option>
+                <option value="pending">Not Started</option>
+                <option value="in_progress">In Progress</option>
+                <option value="fulfilled">Done On Time</option>
+                <option value="fulfilled_late">Done Late</option>
+                <option value="missed">Missed</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="pactum-table">
+              <thead>
+                <tr>
+                  <th>What Was Promised</th>
+                  <th>Customer</th>
+                  <th>Owner</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Delay Risk</th>
+                  <th>Found In</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="commitments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 3: ASK QUESTIONS (AI ASSISTANT) -->
+      <main id="view-ai" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>Ask Questions</h1>
+            <p class="welcome-sub">Ask plain-English questions about your promises, deadlines, customers, and team history.</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="prompt-chips">
+            <button class="mini-chip" data-ai-prompt="What commitments are overdue right now?">Which promises are overdue right now?</button>
+            <button class="mini-chip" data-ai-prompt="What promises does our company historically struggle to fulfil?">What types of work do we usually deliver late?</button>
+            <button class="mini-chip" data-ai-prompt="What did we promise Acme Corp?">What did we promise Acme Corp?</button>
+            <button class="mini-chip" data-ai-prompt="What is due this week?">What is due this week?</button>
+          </div>
+          <form id="ai-ask-form" class="ai-input-row">
+            <input type="text" id="ai-question-input" placeholder="Type your question here (e.g., What is due this week for Acme Corp?)..." required />
+            <button type="submit" class="btn btn-primary">Ask Question</button>
+          </form>
+          <div id="ai-thinking" class="ai-thinking hidden"><span class="spinner"></span> Looking through your promises and past history...</div>
+          <div id="ai-history-list" class="ai-thread"></div>
+        </div>
+      </main>
+
+      <!-- VIEW 4: EMAILS & MEETINGS -->
+      <main id="view-integrations" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>Emails &amp; Meetings</h1>
+            <p class="welcome-sub">Find customer promises in emails and meetings, and review follow-up drafts before sending.</p>
+          </div>
+          <div class="subtabs" id="integrations-subtabs">
+            <button type="button" class="subtab-btn active" data-int-tab="emails">Emails &amp; Follow-ups</button>
+            <button type="button" class="subtab-btn" data-int-tab="meetings">Meetings &amp; Recordings</button>
+          </div>
+        </div>
+
+        <div id="int-panel-emails">
+          <div class="two-col">
+            <div class="glass-card">
+              <div class="card-top-bar">
+                <div>
+                  <h2>1. Check an Email for Promises</h2>
+                  <p class="muted" style="margin:2px 0 0;">Paste an email from an approved address or sync your connected mailbox.</p>
+                </div>
+                <button id="sync-inbox-btn" class="btn-glass-pill">Check Inbox</button>
+              </div>
+              <form id="ingest-email-form" class="stack-form">
+                <div class="row-2">
+                  <label>From (Approved Email)
+                    <input type="text" name="sender" id="email-sender-input" required />
+                  </label>
+                  <label>To (Customer Email)
+                    <input type="text" name="recipients" value="vp-eng@globex.io" required />
+                  </label>
+                </div>
+                <label>Subject
+                  <input type="text" name="subject" value="Re: Globex Custom Webhook and Security Review" required />
+                </label>
+                <label>Email Message
+                  <textarea name="body" rows="4" required>Hi team,
+I will share the SOC 2 security review packet with Globex by Friday. Also, Priya will deliver the custom webhook connection by 2026-12-24.</textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">Save Email &amp; Find Promises</button>
+              </form>
+              <h3 class="section-subhead">Saved Emails</h3>
+              <div id="emails-list" class="item-list"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-top-bar">
+                <h2>2. Follow-up Email Drafts</h2>
+                <span class="badge badge-warn">Needs Your Approval</span>
+              </div>
+              <p class="muted">Create a follow-up draft from any item on the <strong>Promises</strong> page. Edit the message if needed—nothing is sent until you click <strong>Approve &amp; Send</strong>.</p>
+              <div id="drafts-list" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="int-panel-meetings" class="hidden">
+          <div class="two-col">
+            <div class="glass-card">
+              <h2>Upload Meeting Notes or Recording</h2>
+              <p class="muted">Upload a transcript (.txt, .vtt, .srt, .json) or audio/video recording (.mp3, .wav, .m4a, .mp4), or paste notes below to extract who promised what.</p>
+              <form id="meeting-upload-form" class="stack-form">
+                <div class="row-2">
+                  <label>Meeting Title <input type="text" name="title" placeholder="Weekly Sync with Acme Corp" required /></label>
+                  <label>Meeting Date <input type="date" name="meeting_date" id="meeting-date-input" /></label>
+                </div>
+                <label>Who Attended (optional) <input type="text" name="participants" placeholder="Alex Rivera, Priya Nair, Dana (Acme Corp)" /></label>
+                <div class="dropzone" id="meeting-dropzone">
+                  <input type="file" name="file" id="meeting-file-input" class="dropzone-input" accept=".txt,.md,.vtt,.srt,.json,.mp3,.wav,.m4a,.mp4,.webm,.ogg" />
+                  <div class="dropzone-content">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <div id="dropzone-label"><strong>Choose a file</strong> or drag it here</div>
+                    <div class="small-meta">Transcripts (.txt, .vtt, .srt, .json) or Recordings (.mp3, .wav, .m4a, .mp4)</div>
+                  </div>
+                </div>
+                <label>Meeting Transcript or Notes
+                  <textarea name="transcript" rows="5" placeholder="Priya Nair: I will deliver the Okta sign-in setup for Acme Corp by next Wednesday."></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">Upload &amp; Find Promises</button>
+              </form>
+            </div>
+            <div class="glass-card">
+              <h2>Saved Meetings</h2>
+              <div id="meetings-list" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 5: TRACK RECORD (PAST INSIGHTS & LESSONS) -->
+      <main id="view-analytics" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>Team Track Record</h1>
+            <p class="welcome-sub">See which types of promises your team finishes on time, where delays happen, and lessons learned.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="glass-card">
+            <h2>By Type of Work</h2>
+            <p class="muted" style="margin:-4px 0 12px;">Work types marked “Often Late” trigger warnings before new promises are made.</p>
+            <div class="table-wrap">
+              <table class="pactum-table">
+                <thead>
+                  <tr><th>Type of Work</th><th>Total</th><th>On Time</th><th>Late/Missed</th><th>Overdue</th><th>Avg Delay</th></tr>
+                </thead>
+                <tbody id="hindsight-categories-tbody"></tbody>
+              </table>
+            </div>
+
+            <h3 class="section-subhead">By Customer</h3>
+            <div class="table-wrap">
+              <table class="pactum-table">
+                <thead>
+                  <tr><th>Customer</th><th>Total</th><th>Open</th><th>Delays/Misses</th><th>On-Time Rate</th></tr>
+                </thead>
+                <tbody id="hindsight-customers-tbody"></tbody>
+              </table>
+            </div>
+
+            <h3 class="section-subhead">By Team Member</h3>
+            <div class="table-wrap">
+              <table class="pactum-table">
+                <thead>
+                  <tr><th>Owner</th><th>Open</th><th>Overdue</th><th>Completed</th><th>On-Time Rate</th></tr>
+                </thead>
+                <tbody id="hindsight-owners-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h2>Lessons Learned</h2>
+            <p class="muted">Automatically recorded whenever a promise is marked Done or Missed.</p>
+            <div id="hindsight-memories-list" class="timeline-list"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 6: SETTINGS -->
+      <main id="view-settings" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>Settings</h1>
+            <p class="welcome-sub">Set up approved email addresses, optional AI keys, and invite teammates.</p>
+          </div>
+          <div class="subtabs" id="settings-subtabs">
+            <button type="button" class="subtab-btn active" data-set-tab="workspace">Email &amp; AI Setup</button>
+            <button type="button" class="subtab-btn" data-set-tab="team">Team Members</button>
+          </div>
+        </div>
+
+        <div id="set-panel-workspace">
+          <div class="two-col">
+            <div class="glass-card">
+              <h2>Email &amp; AI Connections</h2>
+              <form id="settings-form" class="stack-form">
+                <label>Approved Email Addresses or Domains
+                  <span class="small-meta" style="font-weight:400;">Only emails from or to these addresses will be read (separate with commas, e.g. *@acmecorp.com).</span>
+                  <textarea name="authorized_addresses" rows="3" placeholder="alex@acmecorp.com, *@acmecorp.com"></textarea>
+                </label>
+                <div class="row-2">
+                  <label>How to Send &amp; Read Emails
+                    <select name="email_provider">
+                      <option value="sandbox_inbox">Built-in Test Inbox (no mail server needed)</option>
+                      <option value="imap_smtp">Connect Real Mailbox (IMAP / SMTP)</option>
+                    </select>
+                  </label>
+                  <label>Mailbox Username
+                    <input type="text" name="email_username" placeholder="promises@acmecorp.com" />
+                  </label>
+                </div>
+                <div class="row-2">
+                  <label>IMAP Server (for reading) <input type="text" name="imap_host" placeholder="imap.gmail.com" /></label>
+                  <label>SMTP Server (for sending) <input type="text" name="smtp_host" placeholder="smtp.gmail.com" /></label>
+                </div>
+                <label>Mailbox App Password (leave blank to keep current password)
+                  <input type="password" name="email_password" placeholder="Enter app password to update" />
+                </label>
+                <hr class="divider" />
+                <div class="row-2">
+                  <label>AI Engine
+                    <select name="llm_provider">
+                      <option value="builtin">Built-in Analyzer (works offline, no API key needed)</option>
+                      <option value="gemini">Google Gemini (optional API key)</option>
+                      <option value="openai">OpenAI + Audio Transcription (optional API key)</option>
+                    </select>
+                  </label>
+                  <label>Model Name (optional)
+                    <input type="text" name="llm_model" placeholder="Leave blank for default" />
+                  </label>
+                </div>
+                <label>AI API Key (optional; leave blank to keep current key)
+                  <input type="password" name="llm_api_key" placeholder="Optional API key" />
+                </label>
+                <div class="modal-actions">
+                  <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="glass-card">
+              <h2>Sample Workspace Data</h2>
+              <p class="muted">Want to see how risk warnings, overdue alerts, and past lessons look right away? Add realistic sample records to this workspace.</p>
+              <button type="button" id="seed-demo-btn" class="btn-glass-pill">Add Sample Data</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="set-panel-team" class="hidden">
+          <div class="two-col">
+            <div class="glass-card">
+              <h2>People in This Workspace</h2>
+              <div id="members-list" class="item-list"></div>
+            </div>
+            <div class="glass-card">
+              <h2>Add a Team Member</h2>
+              <p class="muted" style="margin:-4px 0 12px;">Only workspace admins can add new employees.</p>
+              <form id="add-member-form" class="stack-form">
+                <label>Full Name <input type="text" name="name" placeholder="Jordan Lee" required /></label>
+                <label>Work Email <input type="email" name="email" placeholder="jordan@acmecorp.com" required /></label>
+                <div class="row-2">
+                  <label>Starting Password (min 8 chars) <input type="password" name="password" minlength="8" required /></label>
+                  <label>Access Level
+                    <select name="role">
+                      <option value="member">Team Member</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Person</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add a Promise -->
+  <div id="new-commitment-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Add a Customer Promise</h2>
+        <button class="icon-btn" id="close-new-modal" title="Close">&times;</button>
+      </div>
+      <form id="new-commitment-form" class="stack-form">
+        <label>What did you promise?
+          <textarea name="promise" id="nc-promise" rows="3" placeholder="Example: Send the Q4 summary report to Global Enterprises" required></textarea>
+        </label>
+        <div class="row-2">
+          <label>Customer Name <input type="text" name="customer" id="nc-customer" placeholder="Global Enterprises" required /></label>
+          <label>Who Is Responsible? <input type="text" name="owner" id="nc-owner" placeholder="Alex Rivera" required /></label>
+        </div>
+        <div class="row-2">
+          <label>Due Date <input type="date" name="deadline" id="nc-deadline" /></label>
+          <label>Type of Work
+            <select name="category" id="nc-category">
+              <option value="">Detect automatically</option>
+              <option value="custom_integration">Custom Integration</option>
+              <option value="security_audit">Security Review</option>
+              <option value="bugfix">Bug Fix</option>
+              <option value="feature">New Feature</option>
+              <option value="pricing_discount">Pricing / Discount</option>
+              <option value="sla_response">Support / Response Time</option>
+              <option value="onboarding">Onboarding / Training</option>
+              <option value="report">Report / Export</option>
+              <option value="contract">Contract / Legal</option>
+            </select>
+          </label>
+        </div>
+        <div id="nc-risk-preview" class="risk-preview hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="nc-check-risk-btn" class="btn-glass-pill">Check Delay Risk First</button>
+          <button type="submit" class="btn btn-primary">Save Promise</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Draft Follow-up Email -->
+  <div id="followup-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Create Follow-up Email Draft</h2>
+        <button class="icon-btn" id="close-followup-modal" title="Close">&times;</button>
+      </div>
+      <form id="followup-form" class="stack-form">
+        <input type="hidden" name="commitment_id" id="fu-commitment-id" />
+        <div id="fu-context" class="context-callout"></div>
+        <div class="row-2">
+          <label>Send To <input type="email" name="to_email" id="fu-to-email" required /></label>
+          <label>Email Goal
+            <select name="purpose">
+              <option value="auto">Pick automatically based on status</option>
+              <option value="status_update">Progress Update</option>
+              <option value="overdue_apology">Late Delivery Update &amp; New Date</option>
+              <option value="deadline_extension">Ask for More Time</option>
+              <option value="delivery_confirmation">Confirm Work Is Complete</option>
+            </select>
+          </label>
+        </div>
+        <label>Tone
+          <select name="tone">
+            <option value="professional">Clear &amp; Professional</option>
+            <option value="friendly">Warm &amp; Friendly</option>
+          </select>
+        </label>
+        <label>Extra Notes to Include (optional)
+          <input type="text" name="custom_instructions" placeholder="Example: Let them know testing is almost finished" />
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Create Draft to Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

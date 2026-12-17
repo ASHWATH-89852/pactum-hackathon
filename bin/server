@@ -1,0 +1,36 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "webrick"
+require_relative "../lib/server"
+
+root = File.expand_path("..", __dir__)
+port = (ENV["PORT"] || 4567).to_i
+host = ENV["HOST"] || "127.0.0.1"
+db_path = ENV["DB_PATH"] || File.join(root, "data", "promise_ledger.sqlite3")
+uploads_dir = ENV["UPLOADS_DIR"] || File.join(root, "uploads")
+public_dir = File.join(root, "public")
+
+app = PromiseLedger::App.new(
+  db_path: db_path,
+  uploads_dir: uploads_dir,
+  public_dir: public_dir
+)
+
+server = WEBrick::HTTPServer.new(
+  BindAddress: host,
+  Port: port,
+  Logger: WEBrick::Log.new($stderr, WEBrick::Log::INFO),
+  AccessLog: []
+)
+
+server.mount_proc("/") do |req, res|
+  app.handle_request(req, res)
+end
+
+trap("INT") { server.shutdown }
+trap("TERM") { server.shutdown }
+
+puts "PromiseLedger listening on http://#{host}:#{port}"
+$stdout.flush
+server.start

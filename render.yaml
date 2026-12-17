@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pactum
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "4567"
+      - key: DB_PATH
+        value: /app/data/promise_ledger.sqlite3
+      - key: UPLOADS_DIR
+        value: /app/data/uploads
+    disk:
+      name: pactum-data
+      mountPath: /app/data
+      sizeGB: 1

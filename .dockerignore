@@ -1,0 +1,6 @@
+.DS_Store
+.env
+data/*.sqlite3*
+uploads/*
+!uploads/.gitkeep
+!data/.gitkeep
